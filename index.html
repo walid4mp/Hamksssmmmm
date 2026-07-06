@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0f0b05" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon-192.png" />
+<title>WarHex Royale</title>
+<style>
+:root{--bg:#090603;--bg2:#17110a;--panel:#16110b;--panel2:#22170c;--gold:#ffcf57;--gold2:#b87411;--gold3:#6b4306;--txt:#fff5dd;--muted:#d9c49a;--green:#5acb59;--red:#ea6046;--blue:#267dff;--purple:#714cff;--shadow:0 18px 40px rgba(0,0,0,.42);--r:22px}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top,#3d2a11 0%,#120d07 28%,#070503 100%);color:var(--txt);display:flex;justify-content:center;padding:14px}
+a{color:#ffe4a3}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.phone{width:100%;max-width:460px;min-height:95vh;position:relative;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#17110c,#0a0704 28%,#140e08 72%,#0a0704);border:1px solid rgba(255,211,111,.22);box-shadow:0 25px 70px rgba(0,0,0,.55)}
+.phone:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(255,208,87,.18),transparent 18%),linear-gradient(180deg,rgba(255,255,255,.04),transparent 18%,transparent 82%,rgba(255,190,80,.08));mix-blend-mode:screen}
+.boot{position:absolute;inset:0;z-index:40;background:radial-gradient(circle at center,#2b1b07 0%,#120b04 34%,#050403 74%,#020202 100%);display:flex;align-items:center;justify-content:center;transition:.45s opacity,.45s visibility}.boot.hidden{opacity:0;visibility:hidden}.boot-box{text-align:center;padding:28px}.ring{width:180px;height:180px;border-radius:50%;margin:0 auto 20px;position:relative;border:2px solid rgba(255,210,90,.18);box-shadow:0 0 30px rgba(255,191,73,.2), inset 0 0 30px rgba(255,191,73,.08)}.ring:before,.ring:after{content:"";position:absolute;inset:14px;border-radius:50%;border:3px solid transparent;border-top-color:#ffd465;border-right-color:#c27b13;animation:spin 2s linear infinite}.ring:after{inset:30px;border-top-color:#fff0b4;border-left-color:#a3650d;animation-direction:reverse;animation-duration:3s}.logo{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;color:#ffd058;text-shadow:0 0 22px rgba(255,190,53,.5)}@keyframes spin{to{transform:rotate(360deg)}}.boot h1{margin:0 0 10px;font-size:28px}.boot p{margin:0 0 14px;color:var(--muted)}.progress{height:12px;border-radius:999px;background:#2b1d0c;border:1px solid rgba(255,209,92,.18);overflow:hidden;box-shadow:inset 0 2px 10px rgba(0,0,0,.45)}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7d4d08,#ffcf57,#fff0b5);box-shadow:0 0 18px rgba(255,207,87,.55)}.boot-icons{display:flex;justify-content:center;gap:16px;margin-top:16px;font-size:26px;opacity:.72}.boot-icons span{animation:blink 1.4s ease-in-out infinite alternate}.boot-icons span:nth-child(2){animation-delay:.25s}.boot-icons span:nth-child(3){animation-delay:.5s}@keyframes blink{from{opacity:.28;transform:translateY(1px)}to{opacity:1;transform:translateY(-2px)}}
+.top{padding:12px 14px;background:linear-gradient(180deg,#20160b,#120d08 75%,#0c0805);position:sticky;top:0;z-index:6;border-bottom:1px solid rgba(255,214,111,.16)}.row{display:flex;align-items:center;gap:10px}.space{justify-content:space-between}.avatar{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#6f1d17,#2b0c0a);border:2px solid rgba(255,198,82,.6);font-size:22px;box-shadow:var(--shadow)}.name{font-size:22px;font-weight:900}.sub{font-size:12px;color:var(--muted);line-height:1.55}.pill,.wallet,.tag,.mini-btn,.nav button,.action,.ghost,.badge{border-radius:999px}.wallet{padding:8px 12px;background:linear-gradient(180deg,#20160c,#120d08);border:1px solid rgba(255,211,111,.18);font-weight:900;color:#ffe5a0;box-shadow:var(--shadow)}.mini-btn{width:38px;height:38px;border:none;background:linear-gradient(180deg,#3c2a13,#171109);color:#ffd160;border:1px solid rgba(255,211,111,.22)}.content{padding:14px 14px 92px}.screen{display:none}.screen.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel,.card,.hero,.glass{background:linear-gradient(180deg,rgba(28,21,14,.98),rgba(13,10,7,.98));border:1px solid rgba(255,214,111,.12);border-radius:var(--r);box-shadow:var(--shadow)}.panel,.hero{padding:14px;margin-bottom:14px}.title{padding:12px 14px;text-align:center;font-size:22px;font-weight:1000;color:#fff2bf;background:linear-gradient(180deg,#3c2911,#181108);border:1px solid rgba(255,214,111,.18);border-radius:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.auth-card{padding:18px}.field{margin-bottom:10px}.input{width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,214,111,.16);background:#fff8ea;color:#16110c;font-weight:800}.btn{border:none;padding:13px 14px;border-radius:16px;color:#fff;font-weight:1000;box-shadow:var(--shadow);text-shadow:0 2px 0 rgba(0,0,0,.22)}.btn.gold{background:linear-gradient(180deg,#ffda73,#c57a13)}.btn.black{background:linear-gradient(180deg,#24201a,#0f0b08)}.btn.green{background:linear-gradient(180deg,#64de78,#229847)}.btn.red{background:linear-gradient(180deg,#ff8f7e,#c5462c)}.btn.blue{background:linear-gradient(180deg,#59a8ff,#235dff)}.btn.purple{background:linear-gradient(180deg,#9b84ff,#5a38e2)}.btn.small{padding:9px 12px;border-radius:12px;font-size:13px}.grid2,.grid3,.grid4{display:grid;gap:10px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.home-card{padding:16px;border-radius:26px;position:relative;overflow:hidden;margin-bottom:14px;border:1px solid rgba(255,219,133,.22);box-shadow:var(--shadow)}.home-card:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:100px;background:radial-gradient(circle at center,rgba(255,255,255,.14),transparent 65%)}.home-card .big{font-size:42px;font-weight:1000;line-height:1}.home-card .art{font-size:58px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}.home-card.chess{background:linear-gradient(180deg,#2a2015,#100b07)}.home-card.ludo{background:linear-gradient(180deg,#3b2510,#130c06)}.home-card.cards{background:linear-gradient(180deg,#251511,#0d0807)}.play-now{background:linear-gradient(180deg,#ffd86d,#b8710f);color:#261703;padding:10px 22px;border-radius:14px;font-weight:1000;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,243,184,.4)}
+.quickbar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.q{padding:12px 10px;text-align:center;border-radius:18px;background:linear-gradient(180deg,#22170d,#100b07);border:1px solid rgba(255,214,111,.14);font-weight:900}.pass{padding:14px;border-radius:20px;background:linear-gradient(180deg,#0f234d,#102f68 55%,#1a498f);border:2px solid rgba(255,214,111,.35);box-shadow:var(--shadow);margin-bottom:14px}.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#f0b63f,#fff1aa)}
+.chat-top,.game-top{padding:12px;border-radius:22px;background:linear-gradient(180deg,#1a130d,#0c0907);border:1px solid rgba(255,214,111,.14);margin-bottom:12px}.player-chip{display:flex;align-items:center;gap:8px;min-width:0}.small-avatar{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,#7a2421,#241111);border:2px solid rgba(255,203,84,.6);font-size:22px}.small-avatar.ai{background:linear-gradient(180deg,#184b9c,#0d245d)}.chat-log{min-height:260px;max-height:330px;overflow:auto;padding:6px}.msg{display:flex;gap:8px;margin-bottom:10px}.msg.mine{justify-content:flex-start}.msg.other{justify-content:flex-end}.bubble{max-width:75%;padding:12px 14px;border-radius:18px;background:#12100d;border:1px solid rgba(255,214,111,.16);box-shadow:var(--shadow)}.bubble.mine{border-top-right-radius:6px}.bubble.other{border-top-left-radius:6px}.quick-replies{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:10px}.quick-replies button{min-width:max-content;padding:10px 12px;border:none;border-radius:12px;background:linear-gradient(180deg,#2f2010,#161009);color:#ffd56a;border:1px solid rgba(255,214,111,.18)}.chat-entry{display:grid;grid-template-columns:1fr 58px;gap:8px;margin-bottom:12px}.chat-entry input{padding:12px 14px;border-radius:16px;border:1px solid rgba(255,214,111,.16);background:#0f0d0a;color:#fff8e5}.circle-action{width:72px;height:72px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#fff2b1,#f3bd33 28%,#754b08 55%,#170e06 100%);box-shadow:0 0 28px rgba(255,200,76,.35), inset 0 0 22px rgba(255,255,255,.14);font-size:28px;color:#261400}.mic-stage{display:grid;grid-template-columns:72px 1fr 72px;gap:12px;align-items:center}.meter{height:12px;border-radius:999px;overflow:hidden;background:#1b140d;border:1px solid rgba(255,214,111,.14)}.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#57cb60,#ffd567)}
+.reward-hero{padding:14px;border-radius:24px;background:radial-gradient(circle at top,rgba(255,209,90,.26),transparent 32%),linear-gradient(180deg,#20160d,#0b0806);border:1px solid rgba(255,214,111,.14);text-align:center}.chest{font-size:72px;filter:drop-shadow(0 10px 18px rgba(255,182,54,.3))}.reward-item,.mission{padding:12px;border-radius:16px;background:linear-gradient(180deg,#19120b,#0c0906);border:1px solid rgba(255,214,111,.12)}.mission{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center}.xp{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:1000;color:#ffd260}.progress-mini{height:8px;border-radius:999px;background:#24180c;overflow:hidden;margin-top:6px}.progress-mini span{display:block;height:100%;background:linear-gradient(90deg,#7a4af5,#d46cff)}
+.board-wrap{background:linear-gradient(180deg,#22170d,#0b0806);border-radius:24px;padding:12px;border:1px solid rgba(255,214,111,.14);box-shadow:var(--shadow)}.chess-board{display:grid;grid-template-columns:repeat(8,1fr);border-radius:16px;overflow:hidden}.sq{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(24px,6vw,34px);cursor:pointer;position:relative}.sq.l{background:#f3dfc6}.sq.d{background:#b57f57}.sq.sel{box-shadow:inset 0 0 0 4px #2ac9ff}.sq.mv:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(69,219,116,.78)}.sq.last{box-shadow:inset 0 0 0 4px rgba(255,203,82,.8)}
+.ludo-board{padding:12px;border-radius:24px;background:linear-gradient(180deg,#23170d,#0b0806);border:1px solid rgba(255,214,111,.14)}.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.home-zone{min-height:130px;border-radius:22px;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}.hz-r{background:radial-gradient(circle at top,#ffb0a3,#9a1a15)}.hz-y{background:radial-gradient(circle at top,#fff0b6,#8b6200)}.hz-g{background:radial-gradient(circle at top,#b4ffc6,#186d2b)}.hz-b{background:radial-gradient(circle at top,#a9d5ff,#114ea6)}.pawns{display:flex;gap:8px;flex-wrap:wrap;font-size:24px}.dice-box,.pot{padding:12px;border-radius:18px;background:linear-gradient(180deg,#1b130c,#0d0a08);border:1px solid rgba(255,214,111,.14);text-align:center}
+.card-table{padding:14px;border-radius:24px;background:radial-gradient(circle at top,rgba(255,207,87,.15),transparent 18%),linear-gradient(180deg,#20150d,#0b0806);border:1px solid rgba(255,214,111,.14)}.table-center{padding:12px;border-radius:18px;background:radial-gradient(circle at center,#19451c,#09120a)}.cards-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.p-card{width:70px;height:98px;border-radius:14px;background:linear-gradient(180deg,#fffefb,#dbd0c0);color:#16130e;display:flex;align-items:flex-start;justify-content:flex-end;padding:10px;font-size:28px;font-weight:1000;box-shadow:0 10px 20px rgba(0,0,0,.35)}.p-card.back{background:linear-gradient(180deg,#2a241d,#110d0a);border:1px solid rgba(255,214,111,.2);color:#ffd668;align-items:center;justify-content:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list{display:grid;gap:10px}.line{padding:12px;border-radius:16px;background:linear-gradient(180deg,#17110b,#0b0806);border:1px solid rgba(255,214,111,.12)}.room-code{font-size:26px;font-weight:1000;letter-spacing:1px;text-align:center;color:#ffd870}.member{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04)}
+.nav{position:absolute;right:0;left:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;background:linear-gradient(180deg,#14100b,#090705);border-top:1px solid rgba(255,214,111,.14)}.nav button{background:transparent;border:none;color:#ffe2a0;padding:8px 4px;font-size:12px;font-weight:900}.nav button.active{background:rgba(255,214,111,.08)}.nav .i{display:block;font-size:20px;margin-bottom:4px}
+.hidden{display:none!important}
+@media (max-width:420px){.grid2,.grid3,.grid4,.actions{grid-template-columns:1fr}.mic-stage{grid-template-columns:64px 1fr 64px}.home-card .big{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="boot" id="boot">
+    <div class="boot-box">
+      <div class="ring"><div class="logo">♛</div></div>
+      <h1>جاري التحميل...</h1>
+      <p>لودو • جاكور • شطرنج</p>
+      <div class="progress"><i id="bootBar"></i></div>
+      <div class="boot-icons"><span>🎲</span><span>🃏</span><span>♚</span></div>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="row space">
+      <div class="row">
+        <button class="mini-btn" onclick="showScreen('settings')">⚙️</button>
+        <button class="mini-btn" onclick="showScreen('rooms')">🌐</button>
+        <button class="mini-btn" onclick="showScreen('chat')">💬</button>
+      </div>
+      <div class="row">
+        <div class="wallet">💎 <span id="gemsOut">240</span></div>
+        <div class="wallet">🪙 <span id="coinsOut">125800</span></div>
+      </div>
+    </div>
+    <div class="row space" style="margin-top:10px">
+      <div class="row">
+        <div class="avatar" id="topAvatar">♞</div>
+        <div>
+          <div class="name" id="topName">Walid</div>
+          <div class="sub" id="topMeta">نسخة مطور فاخرة</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="wallet">🏆 Lv <span id="levelOut">17</span></div>
+        <div class="wallet" id="roomBadge">لا غرفة</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <section class="screen active" id="auth">
+      <div class="title">تسجيل الدخول</div>
+      <div class="panel auth-card">
+        <div class="field"><input class="input" id="loginName" placeholder="اسم اللاعب" value="Walid" /></div>
+        <div class="field"><select class="input" id="loginMethod"><option value="email">Email + Password</option><option value="phone">Phone + Password</option></select></div>
+        <div class="field"><input class="input" id="loginId" placeholder="example@mail.com أو رقم الهاتف" value="tester1@warhex.local" /></div>
+        <div class="field"><input class="input" id="loginPass" type="password" placeholder="Password" value="demo-only" /></div>
+        <div class="grid2"><button class="btn gold" onclick="login()">دخول</button><button class="btn black" onclick="fillDemo()">تجربة سريعة</button></div>
+        <div class="sub" style="margin-top:12px">النسخة دي مرسومة بالكود وليست صورًا مركبة داخل التطبيق.</div>
+      </div>
+    </section>
+
+    <section class="screen" id="home">
+      <div class="quickbar">
+        <div class="q">🎁 Daily Rewards</div>
+        <div class="q">🏆 Leaderboard</div>
+        <div class="q">🎙️ Voice Room</div>
+      </div>
+      <div class="pass">
+        <div class="row space"><b>GAME PASS</b><span id="passText">12 / 40 • 29d</span></div>
+        <div class="bar" style="margin-top:8px"><span id="passFill" style="width:30%"></span></div>
+      </div>
+
+      <div class="home-card ludo">
+        <div class="row space"><div><div class="big">لودو</div><div class="sub">2 - 4 لاعبين • Local / Rooms</div></div><div class="art">🎲</div></div>
+        <div class="row space" style="margin-top:16px"><div class="sub">ألوان قوية ولمعان ذهبي مثل المرجع</div><button class="play-now" onclick="showScreen('ludo')">العب الآن</button></div>
+      </div>
+
+      <div class="home-card cards">
+        <div class="row space"><div><div class="big">جاكور</div><div class="sub">بطاقات • رهان افتراضي • غرف</div></div><div class="art">🃏</div></div>
+        <div class="row space" style="margin-top:16px"><div class="sub">طاولة فاخرة سوداء وذهبية</div><button class="play-now" onclick="showScreen('cards')">العب الآن</button></div>
+      </div>
+
+      <div class="home-card chess">
+        <div class="row space"><div><div class="big">شطرنج</div><div class="sub">Classic • Quick • VS AI</div></div><div class="art">♚</div></div>
+        <div class="row space" style="margin-top:16px"><div class="sub">لوحة احترافية قابلة للعب</div><button class="play-now" onclick="startChess('ai')">العب الآن</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="rooms">
+      <div class="title">الأونلاين والغرف</div>
+      <div class="panel">
+        <div class="sub">تم تنفيذ نظام غرف تفاعلي للنسخة الأولية، مع دردشة ومؤشر مايك داخل الغرفة. الربط الصوتي بين أجهزة مختلفة يحتاج نشر سيرفر إشارات عند الإطلاق.</div>
+        <div class="grid2" style="margin-top:12px"><button class="btn blue" onclick="createRoom()">إنشاء غرفة</button><button class="btn gold" onclick="joinRoom()">انضمام لغرفة</button></div>
+        <div class="field" style="margin-top:12px"><input class="input" id="roomInput" placeholder="WARHEX-ROOM-001" /></div>
+        <div class="line" style="margin-top:12px"><div class="sub">كود الغرفة</div><div class="room-code" id="roomCodeOut">—</div></div>
+        <div class="line" style="margin-top:12px"><div class="sub">عدد الأعضاء</div><div class="room-code" id="roomCountOut">1</div></div>
+      </div>
+      <div class="panel">
+        <div class="row space"><b>أعضاء الغرفة</b><button class="btn small black" onclick="copyRoomCode()">نسخ الكود</button></div>
+        <div class="list" id="memberList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="chat">
+      <div class="title">الدردشة والمايك</div>
+      <div class="chat-top row space">
+        <div class="player-chip"><div class="small-avatar">👩</div><div><b id="chatMeName">Walid</b><div class="sub">أنت</div></div></div>
+        <div class="wallet" id="chatTimer">01:25</div>
+        <div class="player-chip"><div class="small-avatar ai">AI</div><div><b id="chatPeerName">AI</b><div class="sub" id="peerStatus">جاهز</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="chat-log" id="chatLog"></div>
+        <div class="quick-replies">
+          <button onclick="quickReply('مرحبا')">مرحبا</button>
+          <button onclick="quickReply('حظًا موفقًا')">حظًا موفقًا</button>
+          <button onclick="quickReply('من فضلك العب بسرعة')">من فضلك العب بسرعة</button>
+          <button onclick="quickReply('رائع')">رائع</button>
+        </div>
+        <div class="chat-entry"><input id="chatInput" placeholder="اكتب رسالتك..." /><button class="btn gold small" onclick="sendChat()">😊</button></div>
+        <div class="mic-stage">
+          <button class="circle-action" onclick="showScreen('chat')">💬</button>
+          <div>
+            <div class="meter"><span id="micMeter"></span></div>
+            <div class="row space" style="margin-top:10px"><button class="circle-action" id="micBtn" onclick="toggleMic()">🎙️</button><button class="circle-action" onclick="claimInviteReward()">🎁</button></div>
+          </div>
+          <button class="circle-action" onclick="showScreen('rewards')">🎁</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="rewards">
+      <div class="title">المكافآت والمهام</div>
+      <div class="reward-hero panel">
+        <div class="chest">🧰</div>
+        <div style="font-size:20px;font-weight:1000">المكافآت اليومية</div>
+        <div class="grid4" style="margin-top:12px">
+          <div class="reward-item xp">XP</div>
+          <div class="reward-item xp">💎 200</div>
+          <div class="reward-item xp">🪙 15000</div>
+          <div class="reward-item xp">🎁 VIP</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row space"><b>المكافآت الموسمية</b><span id="seasonText">50 / 100</span></div>
+        <div class="progress-mini"><span id="seasonFill" style="width:50%"></span></div>
+        <div class="grid3" style="margin-top:12px"><button class="btn small gold" onclick="claimDaily()">يومية</button><button class="btn small blue" onclick="claimWeekly()">أسبوعية</button><button class="btn small purple" onclick="claimSeason()">موسمية</button></div>
+      </div>
+      <div class="panel">
+        <b>المهام اليومية</b>
+        <div class="list" style="margin-top:12px">
+          <div class="mission"><div class="avatar" style="width:44px;height:44px;font-size:18px">🎯</div><div><div>العب 3 مباريات</div><div class="sub">0 / 3</div></div><button class="btn small gold" onclick="claimDaily()">150 💎</button></div>
+          <div class="mission"><div class="avatar" style="width:44px;height:44px;font-size:18px">🏅</div><div><div>اربح 500 عملة</div><div class="sub">0 / 500</div></div><button class="btn small gold" onclick="claimInviteReward()">500 🪙</button></div>
+          <div class="mission"><div class="avatar" style="width:44px;height:44px;font-size:18px">🎁</div><div><div>ادعُ صديقًا</div><div class="sub">كل دعوة = 200 Coins</div></div><button class="btn small gold" onclick="claimInviteReward()">200 🪙</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="ludo">
+      <div class="title">لودو</div>
+      <div class="game-top row space"><div class="wallet" id="ludoTurn">دور الأحمر</div><div class="wallet" id="ludoDice">🎲 1</div></div>
+      <div class="ludo-board panel">
+        <div class="quad">
+          <div class="home-zone hz-r"><b>الأحمر</b><div class="pawns">🔴 🔴 🔴 🔴</div><div class="sub" id="lr">0 / 30</div></div>
+          <div class="home-zone hz-y"><b>الأصفر</b><div class="pawns">🟡 🟡 🟡 🟡</div><div class="sub" id="ly">0 / 30</div></div>
+          <div class="home-zone hz-g"><b>الأخضر</b><div class="pawns">🟢 🟢 🟢 🟢</div><div class="sub" id="lg">0 / 30</div></div>
+          <div class="home-zone hz-b"><b>الأزرق</b><div class="pawns">🔵 🔵 🔵 🔵</div><div class="sub" id="lb">0 / 30</div></div>
+        </div>
+        <div class="grid2"><div class="dice-box"><div class="sub">نمط اللعب</div><b id="ludoMode">Local 4P</b></div><div class="dice-box"><div class="sub">آخر نتيجة</div><b id="ludoLast">1</b></div></div>
+        <div class="actions" style="margin-top:12px"><button class="btn gold" onclick="rollLudo()">ارمِ النرد</button><button class="btn blue" onclick="resetLudo()">إعادة الجولة</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="cards">
+      <div class="title">جاكور</div>
+      <div class="game-top row space"><div class="wallet">الدور الحالي</div><div class="wallet" id="cardsPot">1,200</div></div>
+      <div class="card-table panel">
+        <div class="cards-row" style="margin-bottom:12px"><div class="small-avatar">👩</div><div class="wallet">AI</div><div class="small-avatar ai">AI</div></div>
+        <div class="table-center">
+          <div class="cards-row" id="tableCards"><div class="p-card">9♥</div><div class="p-card">4♠</div><div class="p-card back">★</div></div>
+          <div class="wallet" style="margin:12px auto 0;width:max-content" id="roundStake">150</div>
+        </div>
+        <div class="cards-row" style="margin-top:14px" id="handCards"><div class="p-card">7♥</div><div class="p-card">10♣</div><div class="p-card">9♥</div><div class="p-card">8♣</div></div>
+        <div class="actions" style="margin-top:12px"><button class="btn green" onclick="checkCards()">CHECK</button><button class="btn gold" onclick="raiseCards()">RAISE 500</button></div>
+        <div class="grid2" style="margin-top:12px"><button class="btn red" onclick="drawCard()">سحب بطاقة</button><button class="btn purple" onclick="resetCards()">إعادة الطاولة</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="chess">
+      <div class="title">شطرنج</div>
+      <div class="game-top row space"><div class="wallet" id="chessMode">VS AI</div><div class="wallet" id="chessStatus">الدور على الأبيض</div></div>
+      <div class="board-wrap panel">
+        <div class="chess-board" id="board"></div>
+        <div class="actions" style="margin-top:12px"><button class="btn blue" onclick="startChess('ai')">VS AI</button><button class="btn gold" onclick="startChess('local')">محلي</button></div>
+        <div class="grid2" style="margin-top:12px"><button class="btn black" onclick="undoChess()">تراجع</button><button class="btn green" onclick="hintChess()">Hint</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="shop">
+      <div class="title">المتجر</div>
+      <div class="panel grid3">
+        <div class="card line"><b>Gems 2500</b><div class="sub">1,840 DA</div><button class="btn small blue" onclick="buyPack('gems',2500)">شراء</button></div>
+        <div class="card line"><b>Coins 20,000</b><div class="sub">190 DA</div><button class="btn small green" onclick="buyPack('coins',20000)">شراء</button></div>
+        <div class="card line"><b>Premium Pass</b><div class="sub">920 DA</div><button class="btn small purple" onclick="claimSeason()">تفعيل</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="settings">
+      <div class="title">الإعدادات</div>
+      <div class="panel list">
+        <div class="line row space"><b>الصوت</b><span class="wallet">ON</span></div>
+        <div class="line row space"><b>اللغة</b><span class="wallet">AR</span></div>
+        <div class="line row space"><b>الغرف</b><span class="wallet">Prototype</span></div>
+        <div class="line row space"><b>المايك</b><button class="btn small blue" onclick="toggleMic()">تشغيل / إيقاف</button></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="nav" id="nav">
+    <button data-screen="home" class="active" onclick="showScreen('home',this)"><span class="i">🏠</span>الرئيسية</button>
+    <button data-screen="rooms" onclick="showScreen('rooms',this)"><span class="i">🌐</span>الغرف</button>
+    <button data-screen="chat" onclick="showScreen('chat',this)"><span class="i">🎙️</span>الدردشة</button>
+    <button data-screen="rewards" onclick="showScreen('rewards',this)"><span class="i">🎁</span>المكافآت</button>
+    <button data-screen="shop" onclick="showScreen('shop',this)"><span class="i">🛒</span>المتجر</button>
+  </nav>
+</div>
+<script src="./chess.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
